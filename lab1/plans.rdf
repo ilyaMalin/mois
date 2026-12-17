@@ -1,0 +1,181 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl/"
+     xml:base="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Виноградарство -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Виноградарство">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Направления_растениеводства"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Влажность -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Влажность">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Факторы"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Влияние_человека -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Влияние_человека">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Факторы"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Газовый_состав_воздуха -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Газовый_состав_воздуха">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Факторы"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Живые_организмы -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Живые_организмы">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Факторы"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Источник_света -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Источник_света">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Факторы"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Климат -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Климат">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Факторы"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Лесоводство -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Лесоводство">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Направления_растениеводства"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Луговодство -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Луговодство">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Направления_растениеводства"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Направления_растениеводства -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Направления_растениеводства">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Растениеводство"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Овощеводство -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Овощеводство">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Направления_растениеводства"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Плодоводство -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Плодоводство">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Направления_растениеводства"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Полеводство -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Полеводство">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Направления_растениеводства"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Почва -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Почва">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Факторы"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Растениеводство -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Растениеводство"/>
+    
+
+
+    <!-- http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Факторы -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Факторы"/>
+    
+
+
+    <!-- http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Цветоводство -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Цветоводство">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Направления_растениеводства"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Виноградарство"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Лесоводство"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Луговодство"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Овощеводство"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Плодоводство"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Полеводство"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/malin/ontologies/2026/8/plans.owl#Цветоводство"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
