@@ -1,0 +1,128 @@
+@template_1_crops_branch = {
+    rrel_init_template: {
+        rrel_template: [*
+            nrel_requires_soil _-> (.._crop _=> chernozem);;
+            nrel_requires_climate _-> (.._crop _=> temperate_continental_climate);;
+            @output_param1 = (.._crop <-_ concept_agricultural_crop);;
+            nrel_belongs_to_branch _-> (.._crop _=> .._branch);;
+            @output_param2 = (.._branch <-_ concept_crop_production);;
+        *];
+        rrel_template_output_params: {
+            @output_param1;
+            @output_param2
+        }
+    } (* <- nrel_search_template;; *)
+};;
+
+@template_1_crops_branch
+<- nrel_fixed_search_strategy_template;
+=> nrel_main_idtf:
+    [Шаблон 1: Культуры и их направления по Чернозёму и Умеренно континентальному климату]
+    (* <- lang_ru;; *);;
+
+
+
+@template_2_crops_vegetation_period = {
+    rrel_init_template: {
+        rrel_template: [*
+            nrel_range_vegetation_period _-> (.._crop _=> .._period);;
+            @output_param1 = (.._crop <-_ concept_agricultural_crop);;
+        *];
+        rrel_template_output_params: {
+            @output_param1
+        }
+    } (* <- nrel_search_template;; *)
+};;
+
+@template_2_crops_vegetation_period
+<- nrel_fixed_search_strategy_template;
+=> nrel_main_idtf:
+    [Шаблон 2: Культуры, чей вегетационный период >= 90 && <= 160, и их период]
+    (* <- lang_ru;; *);;
+
+
+@template_3_crops_pest = {
+    rrel_init_template: {
+        rrel_template: [*
+            @input_param1 = (.._branch <-_ concept_crop_production);;
+            nrel_belongs_to_branch _-> (.._crop _=> .._branch);;
+            @output_param1 = (.._crop <-_ concept_agricultural_crop);;
+            nrel_affected_by_pest _-> (.._crop _=> .._pest);;
+            @output_param2 = (.._pest <-_ concept_pest);;
+        *];
+        rrel_template_input_params: {
+            @input_param1
+        };
+        rrel_template_output_params: {
+            @output_param1;
+            @output_param2
+        }
+    } (* <- nrel_search_template;; *)
+};;
+
+@template_3_crops_pest
+<- nrel_fixed_search_strategy_template;
+=> nrel_main_idtf:
+    [Шаблон 3: Культуры и их вредители по Направлению в растениеводстве]
+    (* <- lang_ru;; *);;
+
+
+@template_4_crops_soil = {
+    rrel_init_template: {
+        rrel_template: [*
+            @input_param1  = (.._soil <-_ concept_soil);;
+            nrel_requires_soil _-> (.._crop _=> .._soil);;
+            @output_param1 = (.._crop <-_ concept_agricultural_crop);;
+        *];
+        rrel_template_input_params: {
+            @input_param1
+        };
+        rrel_template_output_params: {
+            @output_param1
+        }
+    } (* <- nrel_search_template;; *)
+};;
+
+@template_4_crops_soil
+<- nrel_fixed_search_strategy_template;
+=> nrel_main_idtf:
+    [Шаблон 4: Культуры по почве]
+    (* <- lang_ru;; *);;
+
+
+@template_5_grain_chernozem_yield = {
+    rrel_init_template: {
+        rrel_template: [*
+            @output_param1 = (.._crop <-_ concept_grain_crop);;
+            nrel_requires_soil _-> (.._crop _=> chernozem);;
+            nrel_yield_centners_per_ha _-> (.._crop _=> .._yield);;
+        *];
+        rrel_template_output_params: {
+            @output_param1
+        }
+    } (* <- nrel_search_template;; *)
+};;
+
+@template_5_grain_chernozem_yield
+<- nrel_fixed_search_strategy_template;
+=> nrel_main_idtf:
+    [Шаблон 5: Зерновые культуры на Чернозёме с заданной урожайностью]
+    (* <- lang_ru;; *);;
+
+
+@template_6_all_crops = {
+    rrel_init_template: {
+        rrel_template: [*
+            @output_param1 = (.._crop <-_ concept_agricultural_crop);;
+        *];
+        rrel_template_output_params: {
+            @output_param1
+        }
+    } (* <- nrel_search_template;; *)
+};;
+
+@template_6_all_crops
+<- nrel_fixed_search_strategy_template;
+=> nrel_main_idtf:
+    [Шаблон 6: Все культуры]
+    (* <- lang_ru;; *);;

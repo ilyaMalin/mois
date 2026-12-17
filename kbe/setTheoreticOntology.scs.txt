@@ -1,0 +1,211 @@
+sc_node_class ->
+    concept_agricultural_crop;
+    concept_crop_production;
+    concept_soil;
+    concept_climate;
+    concept_pest;
+    concept_grain_crop;
+    concept_vegetable_crop;
+    concept_fruit_berry_crop;
+    concept_vegetable_growing;
+    concept_fruit_growing;
+    concept_field_cultivation;;
+
+concept_agricultural_crop
+=> nrel_main_idtf:
+    [сельскохозяйственная культура] (* <- lang_ru;; *);
+<= nrel_subdividing:
+    {
+        concept_grain_crop;
+        concept_vegetable_crop;
+        concept_fruit_berry_crop
+    };;
+
+concept_grain_crop
+=> nrel_main_idtf:
+    [зерновая культура] (* <- lang_ru;; *);;
+
+concept_vegetable_crop
+=> nrel_main_idtf:
+    [овощная культура] (* <- lang_ru;; *);;
+
+concept_fruit_berry_crop
+=> nrel_main_idtf:
+    [фруктово-ягодные культуры] (* <- lang_ru;; *);;
+
+concept_crop_production
+=> nrel_main_idtf:
+    [растениеводство] (* <- lang_ru;; *);
+<= nrel_subdividing:
+    {
+        concept_vegetable_growing;
+        concept_fruit_growing;
+        concept_field_cultivation
+    };;
+
+concept_vegetable_growing
+=> nrel_main_idtf:
+    [овощеводство] (* <- lang_ru;; *);;
+
+concept_fruit_growing
+=> nrel_main_idtf:
+    [плодоводство] (* <- lang_ru;; *);;
+
+concept_field_cultivation
+=> nrel_main_idtf:
+    [полеводство] (* <- lang_ru;; *);;
+
+concept_soil
+=> nrel_main_idtf:
+    [почва] (* <- lang_ru;; *);;
+
+concept_climate
+=> nrel_main_idtf:
+    [климат] (* <- lang_ru;; *);;
+
+concept_pest
+=> nrel_main_idtf:
+    [вредитель] (* <- lang_ru;; *);;
+
+nrel_belongs_to_branch
+<- sc_node_norole_relation;
+<- binary_relation;
+<- oriented_relation;
+<- functional_relation;
+=> nrel_main_idtf:
+    [относится к направлению*] (* <- lang_ru;; *);
+=> nrel_first_domain:
+    concept_agricultural_crop;
+=> nrel_second_domain:
+    concept_crop_production;
+=> nrel_definitional_domain:
+    ... (* <= nrel_combination: { concept_agricultural_crop; concept_crop_production };; *);;
+
+nrel_requires_soil
+<- sc_node_norole_relation;
+<- binary_relation;
+<- oriented_relation;
+=> nrel_main_idtf:
+    [требует почву*] (* <- lang_ru;; *);
+=> nrel_first_domain:
+    concept_agricultural_crop;
+=> nrel_second_domain:
+    concept_soil;
+=> nrel_definitional_domain:
+    ... (* <= nrel_combination: { concept_agricultural_crop; concept_soil };; *);
+<=> nrel_inverse_relation:
+    nrel_suitable_for_crop;;
+
+nrel_suitable_for_crop
+<- sc_node_norole_relation;
+<- binary_relation;
+<- oriented_relation;
+=> nrel_main_idtf:
+    [подходит для культуры*] (* <- lang_ru;; *);
+=> nrel_first_domain:
+    concept_soil;
+=> nrel_second_domain:
+    concept_agricultural_crop;
+=> nrel_definitional_domain:
+    ... (* <= nrel_combination: { concept_soil; concept_agricultural_crop };; *);;
+
+nrel_requires_climate
+<- sc_node_norole_relation;
+<- binary_relation;
+<- oriented_relation;
+=> nrel_main_idtf:
+    [требует климат*] (* <- lang_ru;; *);
+=> nrel_first_domain:
+    concept_agricultural_crop;
+=> nrel_second_domain:
+    concept_climate;
+=> nrel_definitional_domain:
+    ... (* <= nrel_combination: { concept_agricultural_crop; concept_climate };; *);;
+
+nrel_affected_by_pest
+<- sc_node_norole_relation;
+<- binary_relation;
+<- oriented_relation;
+=> nrel_main_idtf:
+    [поражается вредителем*] (* <- lang_ru;; *);
+=> nrel_first_domain:
+    concept_agricultural_crop;
+=> nrel_second_domain:
+    concept_pest;
+=> nrel_definitional_domain:
+    ... (* <= nrel_combination: { concept_agricultural_crop; concept_pest };; *);;
+
+nrel_requires_anthropogenic_impact
+<- sc_node_norole_relation;
+<- binary_relation;
+<- oriented_relation;
+=> nrel_main_idtf:
+    [требует антропогенное воздействие*] (* <- lang_ru;; *);
+=> nrel_first_domain:
+    concept_agricultural_crop;;
+
+nrel_vegetation_period_days
+<- sc_node_norole_relation;
+<- binary_relation;
+<- oriented_relation;
+<- functional_relation;
+=> nrel_main_idtf:
+    [вегетационный период (дней)*] (* <- lang_ru;; *);
+=> nrel_first_domain:
+    concept_agricultural_crop;
+=> nrel_second_domain:
+    number;
+=> nrel_definitional_domain:
+    ... (* <= nrel_combination: { concept_agricultural_crop; number };; *);;
+
+nrel_annual_precipitation
+<- sc_node_norole_relation;
+<- binary_relation;
+<- oriented_relation;
+=> nrel_main_idtf:
+    [годовая норма осадков (мм)*] (* <- lang_ru;; *);
+=> nrel_first_domain:
+    concept_climate;
+=> nrel_second_domain:
+    number;
+=> nrel_definitional_domain:
+    ... (* <= nrel_combination: { concept_climate; number };; *);;
+
+nrel_humus_content_percent
+<- sc_node_norole_relation;
+<- binary_relation;
+<- oriented_relation;
+=> nrel_main_idtf:
+    [содержание гумуса (%)*] (* <- lang_ru;; *);
+=> nrel_first_domain:
+    concept_soil;
+=> nrel_second_domain:
+    number;
+=> nrel_definitional_domain:
+    ... (* <= nrel_combination: { concept_soil; number };; *);;
+
+nrel_average_annual_temp
+<- sc_node_norole_relation;
+<- binary_relation;
+<- oriented_relation;
+=> nrel_main_idtf:
+    [среднегодовая температура*] (* <- lang_ru;; *);
+=> nrel_first_domain:
+    concept_climate;
+=> nrel_second_domain:
+    number;
+=> nrel_definitional_domain:
+    ... (* <= nrel_combination: { concept_climate; number };; *);;
+
+nrel_yield_centners_per_ha
+<- sc_node_norole_relation;
+<- binary_relation;
+<- oriented_relation;
+=> nrel_main_idtf:
+    [урожайность (ц/га)*] (* <- lang_ru;; *);
+=> nrel_first_domain:
+    concept_agricultural_crop;
+=> nrel_second_domain:
+    number;
+=> nrel_definitional_domain:
+    ... (* <= nrel_combination: { concept_agricultural_crop; number };; *);;

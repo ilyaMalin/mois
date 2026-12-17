@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GWF version="2.0">
+    <staticSector>
+        <node type="node/const/perm/general" idtf="Чернозём" shapeColor="0" id="1744192071600" parent="0" left="0" top="0" right="89" bottom="28" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="491.837" y="341.837" haveBus="false" idtf_pos="5">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/perm/general" idtf="Огурец Посевной" shapeColor="0" id="1744192076592" parent="0" left="0" top="0" right="154" bottom="28" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="491.837" y="250" haveBus="false" idtf_pos="5">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/perm/role" idtf="пример'" shapeColor="0" id="1744192074096" parent="0" left="0" top="0" right="71" bottom="28" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="294.898" y="245.918" haveBus="false" idtf_pos="5">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/perm/role" idtf="ролевое отношение'" shapeColor="0" id="1744192071184" parent="0" left="0" top="0" right="181" bottom="28" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="420.408" y="210.204" haveBus="false" idtf_pos="5">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/perm/relation" idtf="включение*" shapeColor="0" id="1744192073888" parent="0" left="0" top="0" right="108" bottom="28" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="280.612" y="169.388" haveBus="false" idtf_pos="5">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/perm/relation" idtf="первый домен*" shapeColor="0" id="1744192070144" parent="0" left="0" top="0" right="135" bottom="28" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="272.612" y="103.796" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/perm/group" idtf="почва" shapeColor="0" id="1744192071392" parent="0" left="0" top="0" right="56" bottom="28" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="425.857" y="83.2857" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/perm/relation" idtf="второй домен*" shapeColor="0" id="1744192073680" parent="0" left="0" top="0" right="135" bottom="28" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="273.857" y="43.7347" haveBus="false" idtf_pos="5">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/perm/tuple" idtf="" shapeColor="0" id="1744192074928" parent="0" x="608.918" y="56.9184" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/perm/relation" idtf="объединение*" shapeColor="0" id="1744192073056" parent="0" left="0" top="0" right="125" bottom="28" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="517.551" y="-5.02041" haveBus="false" idtf_pos="3">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/perm/general" idtf="" shapeColor="0" id="1744192077008" parent="0" x="382.265" y="25.3469" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/perm/relation" idtf="область определения*" shapeColor="0" id="1744192072848" parent="0" left="0" top="0" right="202" bottom="28" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="274.49" y="-16.3265" haveBus="false" idtf_pos="5">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/perm/general" idtf="" shapeColor="0" id="1744192075760" parent="0" x="-10.0889" y="-9.8088" haveBus="false" idtf_pos="0">
+            <content type="1" mime_type="content/term" content_visibility="true" file_name=""><![CDATA[почва']]></content>
+        </node>
+        <node type="node/const/perm/role" idtf="" shapeColor="0" id="1744192076384" parent="0" x="242.609" y="-58.3265" haveBus="true" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/perm/relation" idtf="основной sc-идентификатор*" shapeColor="0" id="1744192072640" parent="0" left="0" top="0" right="263" bottom="28" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="96.9665" y="-95.821" haveBus="false" idtf_pos="5">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/perm/relation" idtf="sc-идентификатор*" shapeColor="0" id="1744192073264" parent="0" left="0" top="0" right="179" bottom="28" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="60.0571" y="37.8237" haveBus="false" idtf_pos="5">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/perm/general" idtf="" shapeColor="0" id="1744192074512" parent="0" x="-9.40616" y="102.274" haveBus="false" idtf_pos="0">
+            <content type="1" mime_type="content/term" content_visibility="true" file_name=""><![CDATA[земля']]></content>
+        </node>
+        <node type="node/const/perm/group" idtf="русский язык" shapeColor="0" id="1744127531152" parent="0" left="0" top="0" right="121" bottom="28" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="-199.319" y="39.6205" haveBus="false" idtf_pos="2">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/perm/group" idtf="сельскохозяйственная культура" shapeColor="0" id="1744127530736" parent="0" left="0" top="0" right="289" bottom="28" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="425.143" y="149.714" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <pair type="pair/const/pos/perm/orient/membership" idtf="" shapeColor="0" id="1744192457120" parent="0" id_b="1744192073680" id_e="1744192456640" b_x="273.857" b_y="43.7347" e_x="0" e_y="0" dotBBalance="0" dotEBalance="1.1738">
+            <points/>
+        </pair>
+        <pair type="pair/const/pos/perm/orient/membership" idtf="" shapeColor="0" id="1744192459040" parent="0" id_b="1744192072848" id_e="1744129871424" b_x="274.49" b_y="-16.3265" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.220377">
+            <points/>
+        </pair>
+        <pair type="pair/const/pos/perm/orient/membership" idtf="" shapeColor="0" id="1744192460480" parent="0" id_b="1744192076592" id_e="1744192071600" b_x="491.837" b_y="250" e_x="491.837" e_y="341.837" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </pair>
+        <pair type="pair/const/pos/perm/orient/membership" idtf="" shapeColor="0" id="1744192455440" parent="0" id_b="1744127070480" id_e="1744192460480" b_x="0" b_y="0" e_x="0" e_y="0" dotBBalance="0.735081" dotEBalance="0.331987">
+            <points/>
+        </pair>
+        <pair type="pair/const/pos/perm/orient/membership" idtf="" shapeColor="0" id="1744192458080" parent="0" id_b="1744192074096" id_e="1744192455440" b_x="294.898" b_y="245.918" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.196956">
+            <points/>
+        </pair>
+        <pair type="pair/const/-/perm/orient" idtf="" shapeColor="0" id="1744192456880" parent="0" id_b="1744192071184" id_e="1744127070480" b_x="420.408" b_y="210.204" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.569512">
+            <points/>
+        </pair>
+        <pair type="pair/const/-/perm/orient" idtf="" shapeColor="0" id="1744192457840" parent="0" id_b="1744127070480" id_e="1744127530736" b_x="0" b_y="0" e_x="425.143" e_y="149.714" dotBBalance="0.436408" dotEBalance="0">
+            <points/>
+        </pair>
+        <pair type="pair/const/pos/perm/orient/membership" idtf="" shapeColor="0" id="1744192460720" parent="0" id_b="1744192070144" id_e="1744192457840" b_x="272.612" b_y="103.796" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.141761">
+            <points/>
+        </pair>
+        <pair type="pair/const/-/perm/orient" idtf="" shapeColor="0" id="1744192456640" parent="0" id_b="1744127070480" id_e="1744192071392" b_x="0" b_y="0" e_x="425.857" e_y="83.2857" dotBBalance="0.288779" dotEBalance="0">
+            <points>
+                <point x="245.918" y="84.6939"/>
+            </points>
+        </pair>
+        <pair type="pair/const/-/perm/orient" idtf="" shapeColor="0" id="1744129870464" parent="0" id_b="1744192074928" id_e="1744192077008" b_x="608.918" b_y="56.9184" e_x="382.265" e_y="25.3469" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </pair>
+        <pair type="pair/const/pos/perm/orient/membership" idtf="" shapeColor="0" id="1744129870224" parent="0" id_b="1744192074928" id_e="1744127530736" b_x="608.918" b_y="56.9184" e_x="425.143" e_y="149.714" dotBBalance="0" dotEBalance="0">
+            <points>
+                <point x="610.204" y="147.959"/>
+            </points>
+        </pair>
+        <pair type="pair/const/pos/perm/orient/membership" idtf="" shapeColor="0" id="1744129869504" parent="0" id_b="1744129870224" id_e="1744192071392" b_x="0" b_y="0" e_x="425.857" e_y="83.2857" dotBBalance="0.279716" dotEBalance="0">
+            <points/>
+        </pair>
+        <pair type="pair/const/pos/perm/orient/membership" idtf="" shapeColor="0" id="1744129868064" parent="0" id_b="1744192073056" id_e="1744129870464" b_x="517.551" b_y="-5.02041" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.596181">
+            <points/>
+        </pair>
+        <pair type="pair/const/-/perm/orient" idtf="" shapeColor="0" id="1744129871424" parent="0" id_b="1744127070480" id_e="1744192077008" b_x="0" b_y="0" e_x="382.265" e_y="25.3469" dotBBalance="0.162917" dotEBalance="0">
+            <points/>
+        </pair>
+        <pair type="pair/const/-/perm/orient" idtf="" shapeColor="0" id="1744129867824" parent="0" id_b="1744127070480" id_e="1744192075760" b_x="0" b_y="0" e_x="-10.0889" e_y="-9.8088" dotBBalance="0.0819387" dotEBalance="0">
+            <points/>
+        </pair>
+        <pair type="pair/const/-/perm/orient" idtf="" shapeColor="0" id="1744129874064" parent="0" id_b="1744127070480" id_e="1744192074512" b_x="0" b_y="0" e_x="-9.40616" e_y="102.274" dotBBalance="0.333854" dotEBalance="0">
+            <points/>
+        </pair>
+        <pair type="pair/const/pos/perm/orient/membership" idtf="" shapeColor="0" id="1744129868304" parent="0" id_b="1744192072640" id_e="1744129867824" b_x="96.9665" b_y="-95.821" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.67521">
+            <points/>
+        </pair>
+        <pair type="pair/const/pos/perm/orient/membership" idtf="" shapeColor="0" id="1744129873824" parent="0" id_b="1744192073264" id_e="1744129874064" b_x="60.0571" b_y="37.8237" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.859389">
+            <points/>
+        </pair>
+        <pair type="pair/const/pos/perm/orient/membership" idtf="" shapeColor="0" id="1744129869984" parent="0" id_b="1744127531152" id_e="1744192075760" b_x="-199.319" b_y="39.6205" e_x="-10.0889" e_y="-9.8088" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </pair>
+        <pair type="pair/const/pos/perm/orient/membership" idtf="" shapeColor="0" id="1744129867584" parent="0" id_b="1744127531152" id_e="1744192074512" b_x="-199.319" b_y="39.6205" e_x="-9.40616" e_y="102.274" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </pair>
+        <pair type="pair/const/pos/perm/orient/membership" idtf="" shapeColor="0" id="1744129873344" parent="0" id_b="1744192073888" id_e="1744192456880" b_x="280.612" b_y="169.388" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.7943">
+            <points/>
+        </pair>
+        <bus type="" idtf="" shapeColor="0" id="1744127070480" parent="0" owner="1744192076384" b_x="242.718" b_y="-48.8271" e_x="247.959" e_y="406.122">
+            <points/>
+        </bus>
+    </staticSector>
+</GWF>

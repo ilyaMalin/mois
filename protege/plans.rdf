@@ -1,0 +1,466 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/rastenievodstvo.owl#"
+     xml:base="http://www.semanticweb.org/rastenievodstvo.owl"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/rastenievodstvo.owl"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#относится_к_направлению -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#относится_к_направлению">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Сельскохозяйственная_культура"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Растениеводство"/>
+        <rdfs:label xml:lang="ru">относится к направлению</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#подходит_для_культуры -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#подходит_для_культуры">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#требует_почву"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Почва"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Сельскохозяйственная_культура"/>
+        <rdfs:label xml:lang="ru">подходит для культуры</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#поражается_вредителем -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#поражается_вредителем">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Сельскохозяйственная_культура"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Вредитель"/>
+        <rdfs:label xml:lang="ru">поражается вредителем</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#требует_антропогенное_воздействие -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#требует_антропогенное_воздействие">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Сельскохозяйственная_культура"/>
+        <rdfs:label xml:lang="ru">требует антропогенное воздействие</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#требует_климат -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#требует_климат">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Сельскохозяйственная_культура"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Климат"/>
+        <rdfs:label xml:lang="ru">требует климат</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#требует_почву -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#требует_почву">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Сельскохозяйственная_культура"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Почва"/>
+        <rdfs:label xml:lang="ru">требует почву</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#вегетационный_период_дней -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#вегетационный_период_дней">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Сельскохозяйственная_культура"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="ru">вегетационный период (дней)</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#годовая_норма_осадков -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#годовая_норма_осадков">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Климат"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="ru">годовая норма осадков (мм)</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#содержание_гумуса_процент -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#содержание_гумуса_процент">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Почва"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+        <rdfs:label xml:lang="ru">содержание гумуса (%)</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#среднегодовая_температура -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#среднегодовая_температура">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Климат"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="ru">среднегодовая температура</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#урожайность_ц_га -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#урожайность_ц_га">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Сельскохозяйственная_культура"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+        <rdfs:label xml:lang="ru">урожайность (ц/га)</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Вредитель -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Вредитель">
+        <rdfs:label xml:lang="ru">Вредитель</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Зерновая_культура -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Зерновая_культура">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Сельскохозяйственная_культура"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Овощная_культура"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Фруктово-ягодные_культуры"/>
+        <rdfs:label xml:lang="ru">Зерновая культура</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Климат -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Климат">
+        <rdfs:label xml:lang="ru">Климат</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Овощеводство -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Овощеводство">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Растениеводство"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Плодоводство"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Полеводство"/>
+        <rdfs:label xml:lang="ru">Овощеводство</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Овощная_культура -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Овощная_культура">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Сельскохозяйственная_культура"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Фруктово-ягодные_культуры"/>
+        <rdfs:label xml:lang="ru">Овощная культура</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Плодоводство -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Плодоводство">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Растениеводство"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Полеводство"/>
+        <rdfs:label xml:lang="ru">Плодоводство</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Полеводство -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Полеводство">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Растениеводство"/>
+        <rdfs:label xml:lang="ru">Полеводство</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Почва -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Почва">
+        <rdfs:label xml:lang="ru">Почва</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Растениеводство -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Растениеводство">
+        <rdfs:label xml:lang="ru">Растениеводство</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Сельскохозяйственная_культура -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Сельскохозяйственная_культура">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#относится_к_направлению"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Растениеводство"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#вегетационный_период_дней"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="ru">Сельскохозяйственная культура</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Фруктово-ягодные_культуры -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Фруктово-ягодные_культуры">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Сельскохозяйственная_культура"/>
+        <rdfs:label xml:lang="ru">Фруктово-ягодные культуры</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Виноград_Культурный -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Виноград_Культурный">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Фруктово-ягодные_культуры"/>
+        <относится_к_направлению rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Садоводство_Семечковых"/>
+        <требует_климат rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Субтропический_Климат"/>
+        <требует_почву rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Песчаная_Почва"/>
+        <вегетационный_период_дней rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">130</вегетационный_период_дней>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Зерновое_Полеводство -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Зерновое_Полеводство">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Полеводство"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Колорадский_Жук -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Колорадский_Жук">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Вредитель"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Огурец_Посевной -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Огурец_Посевной">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Овощная_культура"/>
+        <относится_к_направлению rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Тепличное_Овощеводство"/>
+        <требует_климат rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Умеренно_Континентальный"/>
+        <требует_почву rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Чернозем"/>
+        <вегетационный_период_дней rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</вегетационный_период_дней>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Песчаная_Почва -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Песчаная_Почва">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Почва"/>
+        <подходит_для_культуры rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Виноград_Культурный"/>
+        <подходит_для_культуры rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Ячмень_Яровой"/>
+        <содержание_гумуса_процент rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.5</содержание_гумуса_процент>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Пшеница_Озимая -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Пшеница_Озимая">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Зерновая_культура"/>
+        <относится_к_направлению rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Зерновое_Полеводство"/>
+        <требует_климат rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Умеренно_Континентальный"/>
+        <требует_почву rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Чернозем"/>
+        <вегетационный_период_дней rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">280</вегетационный_период_дней>
+        <урожайность_ц_га rdf:datatype="http://www.w3.org/2001/XMLSchema#float">45.5</урожайность_ц_га>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Садоводство_Семечковых -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Садоводство_Семечковых">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Плодоводство"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Субтропический_Климат -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Субтропический_Климат">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Климат"/>
+        <годовая_норма_осадков rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1100</годовая_норма_осадков>
+        <среднегодовая_температура rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</среднегодовая_температура>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Тепличное_Овощеводство -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Тепличное_Овощеводство">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Овощеводство"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Томат_Обыкновенный -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Томат_Обыкновенный">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Овощная_культура"/>
+        <относится_к_направлению rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Тепличное_Овощеводство"/>
+        <поражается_вредителем rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Колорадский_Жук"/>
+        <поражается_вредителем rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Фитофтора"/>
+        <требует_климат rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Умеренно_Континентальный"/>
+        <требует_почву rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Чернозем"/>
+        <вегетационный_период_дней rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">110</вегетационный_период_дней>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Умеренно_Континентальный -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Умеренно_Континентальный">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Климат"/>
+        <годовая_норма_осадков rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">650</годовая_норма_осадков>
+        <среднегодовая_температура rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</среднегодовая_температура>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Фитофтора -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Фитофтора">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Вредитель"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Чернозем -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Чернозем">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Почва"/>
+        <подходит_для_культуры rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Огурец_Посевной"/>
+        <подходит_для_культуры rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Пшеница_Озимая"/>
+        <подходит_для_культуры rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Томат_Обыкновенный"/>
+        <подходит_для_культуры rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Яблоня_Домашняя"/>
+        <содержание_гумуса_процент rdf:datatype="http://www.w3.org/2001/XMLSchema#float">8.5</содержание_гумуса_процент>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Яблоня_Домашняя -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Яблоня_Домашняя">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Фруктово-ягодные_культуры"/>
+        <относится_к_направлению rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Садоводство_Семечковых"/>
+        <требует_климат rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Умеренно_Континентальный"/>
+        <требует_почву rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Чернозем"/>
+        <вегетационный_период_дней rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">160</вегетационный_период_дней>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rastenievodstvo.owl#Ячмень_Яровой -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Ячмень_Яровой">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Зерновая_культура"/>
+        <относится_к_направлению rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Зерновое_Полеводство"/>
+        <требует_климат rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Умеренно_Континентальный"/>
+        <требует_почву rdf:resource="http://www.semanticweb.org/rastenievodstvo.owl#Песчаная_Почва"/>
+        <вегетационный_период_дней rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</вегетационный_период_дней>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Вредитель"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Климат"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Почва"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Растениеводство"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rastenievodstvo.owl#Сельскохозяйственная_культура"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

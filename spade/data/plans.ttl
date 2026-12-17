@@ -1,0 +1,306 @@
+@prefix : <http://www.semanticweb.org/rastenievodstvo.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/rastenievodstvo.owl> .
+
+<http://www.semanticweb.org/rastenievodstvo.owl> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#относится_к_направлению
+:относится_к_направлению rdf:type owl:ObjectProperty ,
+                                  owl:FunctionalProperty ;
+                         rdfs:domain :Сельскохозяйственная_культура ;
+                         rdfs:range :Растениеводство ;
+                         rdfs:label "относится к направлению"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#подходит_для_культуры
+:подходит_для_культуры rdf:type owl:ObjectProperty ;
+                       owl:inverseOf :требует_почву ;
+                       rdfs:domain :Почва ;
+                       rdfs:range :Сельскохозяйственная_культура ;
+                       rdfs:label "подходит для культуры"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#поражается_вредителем
+:поражается_вредителем rdf:type owl:ObjectProperty ,
+                                owl:AsymmetricProperty ;
+                       rdfs:domain :Сельскохозяйственная_культура ;
+                       rdfs:range :Вредитель ;
+                       rdfs:label "поражается вредителем"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#требует_антропогенное_воздействие
+:требует_антропогенное_воздействие rdf:type owl:ObjectProperty ;
+                                   rdfs:domain :Сельскохозяйственная_культура ;
+                                   rdfs:label "требует антропогенное воздействие"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#требует_климат
+:требует_климат rdf:type owl:ObjectProperty ;
+                rdfs:domain :Сельскохозяйственная_культура ;
+                rdfs:range :Климат ;
+                rdfs:label "требует климат"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#требует_почву
+:требует_почву rdf:type owl:ObjectProperty ;
+               rdfs:domain :Сельскохозяйственная_культура ;
+               rdfs:range :Почва ;
+               rdfs:label "требует почву"@ru .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#вегетационный_период_дней
+:вегетационный_период_дней rdf:type owl:DatatypeProperty ,
+                                    owl:FunctionalProperty ;
+                           rdfs:domain :Сельскохозяйственная_культура ;
+                           rdfs:range xsd:integer ;
+                           rdfs:label "вегетационный период (дней)"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#годовая_норма_осадков
+:годовая_норма_осадков rdf:type owl:DatatypeProperty ;
+                       rdfs:domain :Климат ;
+                       rdfs:range xsd:integer ;
+                       rdfs:label "годовая норма осадков (мм)"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#содержание_гумуса_процент
+:содержание_гумуса_процент rdf:type owl:DatatypeProperty ;
+                           rdfs:domain :Почва ;
+                           rdfs:range xsd:float ;
+                           rdfs:label "содержание гумуса (%)"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#среднегодовая_температура
+:среднегодовая_температура rdf:type owl:DatatypeProperty ;
+                           rdfs:domain :Климат ;
+                           rdfs:range xsd:integer ;
+                           rdfs:label "среднегодовая температура"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#урожайность_ц_га
+:урожайность_ц_га rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Сельскохозяйственная_культура ;
+                  rdfs:range xsd:float ;
+                  rdfs:label "урожайность (ц/га)"@ru .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Вредитель
+:Вредитель rdf:type owl:Class ;
+           rdfs:label "Вредитель"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Зерновая_культура
+:Зерновая_культура rdf:type owl:Class ;
+                   rdfs:subClassOf :Сельскохозяйственная_культура ;
+                   owl:disjointWith :Овощная_культура ,
+                                    :Фруктово-ягодные_культуры ;
+                   rdfs:label "Зерновая культура"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Климат
+:Климат rdf:type owl:Class ;
+        rdfs:label "Климат"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Овощеводство
+:Овощеводство rdf:type owl:Class ;
+              rdfs:subClassOf :Растениеводство ;
+              owl:disjointWith :Плодоводство ,
+                               :Полеводство ;
+              rdfs:label "Овощеводство"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Овощная_культура
+:Овощная_культура rdf:type owl:Class ;
+                  rdfs:subClassOf :Сельскохозяйственная_культура ;
+                  owl:disjointWith :Фруктово-ягодные_культуры ;
+                  rdfs:label "Овощная культура"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Плодоводство
+:Плодоводство rdf:type owl:Class ;
+              rdfs:subClassOf :Растениеводство ;
+              owl:disjointWith :Полеводство ;
+              rdfs:label "Плодоводство"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Полеводство
+:Полеводство rdf:type owl:Class ;
+             rdfs:subClassOf :Растениеводство ;
+             rdfs:label "Полеводство"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Почва
+:Почва rdf:type owl:Class ;
+       rdfs:label "Почва"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Растениеводство
+:Растениеводство rdf:type owl:Class ;
+                 rdfs:label "Растениеводство"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Сельскохозяйственная_культура
+:Сельскохозяйственная_культура rdf:type owl:Class ;
+                               rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                                 owl:onProperty :относится_к_направлению ;
+                                                 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                 owl:onClass :Растениеводство
+                                               ] ,
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty :вегетационный_период_дней ;
+                                                 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                 owl:onDataRange xsd:integer
+                                               ] ;
+                               rdfs:label "Сельскохозяйственная культура"@ru .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Фруктово-ягодные_культуры
+:Фруктово-ягодные_культуры rdf:type owl:Class ;
+                           rdfs:subClassOf :Сельскохозяйственная_культура ;
+                           rdfs:label "Фруктово-ягодные культуры"@ru .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Виноград_Культурный
+:Виноград_Культурный rdf:type owl:NamedIndividual ,
+                              :Фруктово-ягодные_культуры ;
+                     :относится_к_направлению :Садоводство_Семечковых ;
+                     :требует_климат :Субтропический_Климат ;
+                     :требует_почву :Песчаная_Почва ;
+                     :вегетационный_период_дней 130 .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Зерновое_Полеводство
+:Зерновое_Полеводство rdf:type owl:NamedIndividual ,
+                               :Полеводство .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Колорадский_Жук
+:Колорадский_Жук rdf:type owl:NamedIndividual ,
+                          :Вредитель .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Огурец_Посевной
+:Огурец_Посевной rdf:type owl:NamedIndividual ,
+                          :Овощная_культура ;
+                 :относится_к_направлению :Тепличное_Овощеводство ;
+                 :требует_климат :Умеренно_Континентальный ;
+                 :требует_почву :Чернозем ;
+                 :вегетационный_период_дней 50 .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Песчаная_Почва
+:Песчаная_Почва rdf:type owl:NamedIndividual ,
+                         :Почва ;
+                :содержание_гумуса_процент "1.5"^^xsd:float .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Пшеница_Озимая
+:Пшеница_Озимая rdf:type owl:NamedIndividual ,
+                         :Зерновая_культура ;
+                :относится_к_направлению :Зерновое_Полеводство ;
+                :требует_климат :Умеренно_Континентальный ;
+                :требует_почву :Чернозем ;
+                :вегетационный_период_дней 280 ;
+                :урожайность_ц_га "45.5"^^xsd:float .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Садоводство_Семечковых
+:Садоводство_Семечковых rdf:type owl:NamedIndividual ,
+                                 :Плодоводство .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Субтропический_Климат
+:Субтропический_Климат rdf:type owl:NamedIndividual ,
+                                :Климат ;
+                       :годовая_норма_осадков 1100 ;
+                       :среднегодовая_температура 15 .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Тепличное_Овощеводство
+:Тепличное_Овощеводство rdf:type owl:NamedIndividual ,
+                                 :Овощеводство .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Томат_Обыкновенный
+:Томат_Обыкновенный rdf:type owl:NamedIndividual ,
+                             :Овощная_культура ;
+                    :относится_к_направлению :Тепличное_Овощеводство ;
+                    :поражается_вредителем :Колорадский_Жук ,
+                                           :Фитофтора ;
+                    :требует_климат :Умеренно_Континентальный ;
+                    :требует_почву :Чернозем ;
+                    :вегетационный_период_дней 110 .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Умеренно_Континентальный
+:Умеренно_Континентальный rdf:type owl:NamedIndividual ,
+                                   :Климат ;
+                          :годовая_норма_осадков 650 ;
+                          :среднегодовая_температура 7 .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Фитофтора
+:Фитофтора rdf:type owl:NamedIndividual ,
+                    :Вредитель .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Чернозем
+:Чернозем rdf:type owl:NamedIndividual ,
+                   :Почва ;
+          :содержание_гумуса_процент "8.5"^^xsd:float .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Яблоня_Домашняя
+:Яблоня_Домашняя rdf:type owl:NamedIndividual ,
+                          :Фруктово-ягодные_культуры ;
+                 :относится_к_направлению :Садоводство_Семечковых ;
+                 :требует_климат :Умеренно_Континентальный ;
+                 :требует_почву :Чернозем ;
+                 :вегетационный_период_дней 160 .
+
+
+###  http://www.semanticweb.org/rastenievodstvo.owl#Ячмень_Яровой
+:Ячмень_Яровой rdf:type owl:NamedIndividual ,
+                        :Зерновая_культура ;
+               :относится_к_направлению :Зерновое_Полеводство ;
+               :требует_климат :Умеренно_Континентальный ;
+               :требует_почву :Песчаная_Почва ;
+               :вегетационный_период_дней 90 .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Вредитель
+                :Климат
+                :Почва
+                :Растениеводство
+                :Сельскохозяйственная_культура
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
