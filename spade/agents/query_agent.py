@@ -1,5 +1,5 @@
 import spade
-from spade.agent import Agent 
+from spade.agent import Agent
 from spade.behaviour import CyclicBehaviour
 from spade.message import Message
 from spade.template import Template
@@ -9,7 +9,6 @@ import logging
 
 
 logging.basicConfig(level=logging.INFO, filename="data/agents.log", format="%(asctime)s %(levelname)s %(message)s")
-
 
 
 NR = Namespace("http://www.semanticweb.org/rastenievodstvo.owl#")
@@ -46,7 +45,7 @@ class QueryAgent(Agent):
             if msg is None:
                 logging.info(f"Агент {self.agent.jid} не нашёл сообщение")
                 return
-            
+
             logging.info(f"Агент {self.agent.jid} получил сообщение и готовит ответ")
             answer_msg = msg.make_reply()
             answer_msg.thread = msg.thread
@@ -54,45 +53,58 @@ class QueryAgent(Agent):
             try:
                 logging.info(f"Агент {self.agent.jid} обрабатывает запрос...")
                 request = json.loads(msg.body)
-                type_request = int(request["type"])
-                if type_request == 1:
-                    soil = request["soil"]
-                    climate = request["climate"]
 
-                    if soil == "" or climate == "":
-                        raise ValueError("Пустое выражение")
+                soil = str(request["soil"]).strip()
+                climate = str(request["climate"]).strip()
+                if soil == "" or climate == "":
+                    raise ValueError("Пустое выражение")
 
-                    result = [{"crop" : str(r.individual), "branch" : str(r.branch)}
-                            for r in self.agent.graph.query(query1, initBindings = {"soil" : NR[soil],  "climate" : NR[climate]})
-                            ]
-                else:
-                    begin = int(request["begin"])
-                    end = int(request["end"])
+                begin = int(request["begin"])
+                end = int(request["end"])
+                if begin < 0 or begin > end:
+                    raise ValueError("Некорректный диапазон")
 
-                    if begin < 0 or begin > end:
-                        raise ValueError("Некорректный диапазон")
+                rows_1 = self.agent.graph.query(
+                    query1, initBindings={"soil": NR[soil], "climate": NR[climate]}
+                )
+                crops_by_env = {str(r.individual): str(r.branch) for r in rows_1}
 
-                    result = [{"crop" : str(r.individual), "vegetation period" : int(r.period)}
-                            for r in self.agent.graph.query(query2, initBindings = {"begin" : Literal(begin),  "end" : Literal(end)})
-                            ]
+                rows_2 = self.agent.graph.query(
+                    query2, initBindings={"begin": Literal(begin), "end": Literal(end)}
+                )
+                crops_by_period = {str(r.individual): int(r.period) for r in rows_2}
+
+                result = [
+                    {
+                        "crop": crop,
+                        "branch": crops_by_env[crop],
+                        "vegetation period": crops_by_period[crop],
+                    }
+                    for crop in sorted(set(crops_by_env) & set(crops_by_period))
+                ]
 
                 answer_msg.set_metadata("performative", "inform")
+                answer_msg.set_metadata("ontology", "rastenievodstvo")
+                answer_msg.set_metadata("protocol", "semantic-query")
                 answer_msg.set_metadata("content-type", "application/json")
                 answer_msg.body = json.dumps(result, ensure_ascii=False)
                 logging.info(f"Агент {self.agent.jid} отправляет ответ на запрос с параметрами {msg.body}")
 
             except (ValueError, KeyError, json.JSONDecodeError) as error:
                 answer_msg.set_metadata("performative", "refuse")
+                answer_msg.set_metadata("ontology", "rastenievodstvo")
+                answer_msg.set_metadata("protocol", "semantic-query")
                 answer_msg.body = json.dumps({"error": str(error)}, ensure_ascii=False)
-                logging.error(f"Агент {self.agent.jid} (performative = {answer_msg.get_metadata("performative")}): {error}")
+                logging.error(f"Агент {self.agent.jid} (performative = {answer_msg.get_metadata('performative')}): {error}")
 
             except Exception:
                 answer_msg.set_metadata("performative", "failure")
+                answer_msg.set_metadata("ontology", "rastenievodstvo")
+                answer_msg.set_metadata("protocol", "semantic-query")
                 answer_msg.body = '{"error":"internal-error"}'
-                logging.exception(f"Агент {self.agent.jid} (performative = {answer_msg.get_metadata("performative")}) ошибка обработки")
+                logging.exception(f"Агент {self.agent.jid} (performative = {answer_msg.get_metadata('performative')}) ошибка обработки")
 
-            await self.send(answer_msg)    
-
+            await self.send(answer_msg)
 
     async def setup(self):
         self.graph = Graph()

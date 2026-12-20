@@ -1,8 +1,13 @@
 *.venv
+*.vscode
 ostis-example-app/*
+!ostis-example-app/knowledge-base/ui_menu/ui_menu_na_example_commands.scs
 ostis-example-app/requirements.txt
 !ostis-example-app/knowledge-base/
 ostis-example-app/knowledge-base/*
 !ostis-example-app/knowledge-base/examples/
 ostis-example-app/knowledge-base/examples/*
 !ostis-example-app/knowledge-base/examples/subject_domain_of_crop_production/
+spade/data/*.log
+*__pycache__
+*.env
