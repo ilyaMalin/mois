@@ -7,7 +7,7 @@ ostis-example-app/requirements.txt
 ostis-example-app/knowledge-base/*
 !ostis-example-app/knowledge-base/examples/
 ostis-example-app/knowledge-base/examples/*
-!ostis-example-app/knowledge-base/examples/subject_domain_of_rop_production
+!ostis-example-app/knowledge-base/examples/subject_domain_of_rop_production/*.scs
 spade/data/*.log
 *__pycache__
 *.env
