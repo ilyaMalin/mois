@@ -1,0 +1,296 @@
+program_for_searching_crop
+=> nrel_main_idtf:
+	[Программа поиска культур по Почве, Климату и Диапазону значений вегетационного периода]
+    (*
+        <- lang_ru;;
+    *);
+<- scp_program;
+-> rrel_key_sc_element:
+    .._process;;
+
+program_for_searching_crop = [*
+.._process
+<-_ scp_process;
+
+_-> rrel_1:: rrel_in:: .._soil;
+_-> rrel_2:: rrel_in:: .._climat;
+_-> rrel_3:: rrel_in:: .._begin;
+_-> rrel_4:: rrel_in:: .._end; 
+_-> rrel_5:: rrel_out:: .._result_crop;
+
+<=_ nrel_decomposition_of_action:: _...
+(*
+	_-> rrel_1:: .._generate_result_set_of_crop
+	(*
+		<-_ genElStr3;;
+
+		_-> rrel_1:: rrel_assign:: rrel_scp_var:: rrel_const:: rrel_node:: rrel_structure:: .._result_crop;;
+		_-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_from_result_crop_to_class;;
+		_-> rrel_3:: rrel_fixed:: rrel_scp_const:: concept_agricultural_crop;;
+
+		_=> nrel_goto:: .._check_soil;;
+	*);;
+
+	_-> .._check_soil
+	(*
+		<-_ searchElStr3;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_soil;;
+		_-> rrel_2:: rrel_assign:: rrel_const_perm_pos_arc:: rrel_scp_var:: .._arc_from_class_to_soil;;
+		_-> rrel_3:: rrel_fixed:: rrel_scp_const:: .._soil;;
+
+		_=> nrel_then:: .._print_that_specified_argument_is_soil;;
+		_=> nrel_else:: .._print_that_specified_argument_is_not_soil;;
+	*);;
+
+	_-> .._print_that_specified_argument_is_soil
+	(*
+		<-_ printNl;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: [Specified argument is soil];;
+
+		_=> nrel_goto:: .._check_climat;;
+	*);;
+
+	_-> .._print_that_specified_argument_is_not_soil
+	(*
+		<-_ printNl;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: [Specified argument is not soil];;
+
+		_=> nrel_goto:: .._return_result;;
+	*);;
+
+	_-> .._check_climat
+	(*
+		<-_ searchElStr3;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_climate;;
+		_-> rrel_2:: rrel_assign:: rrel_const_perm_pos_arc:: rrel_scp_var:: .._arc_from_class_to_climat;;
+		_-> rrel_3:: rrel_fixed:: rrel_scp_const:: .._climat;;
+
+		_=> nrel_then:: .._print_that_specified_argument_is_climat;;
+		_=> nrel_else:: .._print_that_specified_argument_is_not_climat;;
+	*);;
+
+	_-> .._print_that_specified_argument_is_climat
+	(*
+		<-_ printNl;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: [Specified argument is climate];;
+
+		_=> nrel_goto:: .._search_all_crops;;
+	*);;
+
+	_-> .._print_that_specified_argument_is_not_climat
+	(*
+		<-_ printNl;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: [Specified argument is not climate];;
+
+		_=> nrel_goto:: .._return_result;;
+	*);;
+
+	_-> .._search_all_crops
+	(*
+		<-_ searchSetStr3;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_agricultural_crop;;
+		_-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_from_class_to_crop;;
+		_-> rrel_3:: rrel_assign:: rrel_scp_var:: rrel_const:: rrel_node:: .._crop;;
+
+		_-> rrel_set_3:: rrel_assign:: rrel_scp_var:: .._found_crops;;
+
+		_=> nrel_then:: .._get_next_crop;;
+		_=> nrel_else:: .._print_that_all_crops_were_iterated;;
+	*);;
+
+	_-> .._get_next_crop
+	(*
+		<-_ searchElStr3;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._found_crops;;
+		_-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_from_crop_set_to_crop;;
+		_-> rrel_3:: rrel_assign:: rrel_scp_var:: .._crop;;
+
+		_=> nrel_then:: .._pop_crop_from_set;;
+		_=> nrel_else:: .._print_that_all_crops_were_iterated;;
+	*);;
+
+	_-> .._pop_crop_from_set
+	(*
+		<-_ eraseEl;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_var:: rrel_erase:: .._arc_from_crop_set_to_crop;;
+
+		_=> nrel_goto:: .._print_that_crop_was_found;;
+	*);;
+
+	_-> .._print_that_crop_was_found
+	(*
+		<-_ printNl;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: [Crop was found in concept_agricultural_crop];;
+
+		_=> nrel_goto:: .._search_crop_soil;;
+	*);;
+
+	_-> .._search_crop_soil
+	(*
+		<-_ searchElStr5;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._crop;;
+		_-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const:: rrel_common_arc:: .._arc_from_crop_to_soil;;
+		_-> rrel_3:: rrel_assign:: rrel_scp_var:: rrel_const:: rrel_node:: .._crop_soil;;
+		_-> rrel_4:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_to_arc_from_crop_to_soil;;
+		_-> rrel_5:: rrel_fixed:: rrel_scp_const:: nrel_requires_soil;;
+
+		_=> nrel_then:: .._check_crop_soil;;
+		_=> nrel_else:: .._print_that_soil_is_not_found;;
+	*);;
+
+	_-> .._check_crop_soil
+	(*
+		<-_ ifCoin;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._crop_soil;;
+		_-> rrel_2:: rrel_fixed:: rrel_scp_const:: .._soil;;
+
+		_=> nrel_then:: .._search_crop_climate;;
+		_=> nrel_else:: .._get_next_crop;;
+	*);;
+
+	_-> .._print_that_soil_is_not_found
+	(*
+		<-_ printNl;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: [Soil is not found for specified crop];;
+
+		_=> nrel_goto:: .._get_next_crop;;
+	*);;
+
+	_-> .._search_crop_climate
+	(*
+		<-_ searchElStr5;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._crop;;
+		_-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const:: rrel_common_arc:: .._arc_from_crop_to_climate;;
+		_-> rrel_3:: rrel_fixed:: rrel_scp_const:: .._climat;;
+		_-> rrel_4:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_to_arc_from_crop_to_climate;;
+		_-> rrel_5:: rrel_fixed:: rrel_scp_const:: nrel_requires_climate;;
+
+		_=> nrel_then:: .._search_vegetation_period;;
+		_=> nrel_else:: .._get_next_crop;;
+	*);;
+
+	_-> .._search_vegetation_period
+	(*
+		<-_ searchElStr5;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._crop;;
+		_-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const:: rrel_common_arc:: .._arc_from_crop_to_period;;
+		_-> rrel_3:: rrel_assign:: rrel_scp_var:: rrel_const:: rrel_node:: rrel_node_link:: .._vegetation_period;;
+		_-> rrel_4:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_to_arc_from_crop_to_period;;
+		_-> rrel_5:: rrel_fixed:: rrel_scp_const:: nrel_vegetation_period_days;;
+
+		_=> nrel_then:: .._print_that_vegetation_period_is_found;;
+		_=> nrel_else:: .._print_that_vegetation_period_is_not_found;;
+	*);;
+
+	_-> .._print_that_vegetation_period_is_found
+	(*
+		<-_ printNl;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: [Vegetation period is found for specified crop];;
+
+		_=> nrel_goto:: .._check_begin_range;;
+	*);;
+
+	_-> .._print_that_vegetation_period_is_not_found
+	(*
+		<-_ printNl;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: [Vegetation period is not found for specified crop];;
+
+		_=> nrel_goto:: .._get_next_crop;;
+	*);;
+
+	_-> .._check_begin_range
+	(*
+		<-_ ifGr;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: .._begin;;
+		_-> rrel_2:: rrel_fixed:: rrel_scp_var:: .._vegetation_period;;
+
+		_=> nrel_then:: .._get_next_crop;;
+		_=> nrel_else:: .._check_end_range;;
+	*);;
+
+	_-> .._check_end_range
+	(*
+		<-_ ifGr;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._vegetation_period;;
+		_-> rrel_2:: rrel_fixed:: rrel_scp_const:: .._end;;
+
+		_=> nrel_then:: .._get_next_crop;;
+		_=> nrel_else:: .._add_arc_from_class_to_result;;
+	*);;
+
+	_-> .._add_arc_from_class_to_result
+	(*
+		<-_ searchSetStr3;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_agricultural_crop;;
+		_-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_from_crop_class_to_crop;;
+		_-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._crop;;
+
+		_-> rrel_set_2:: rrel_fixed:: rrel_scp_var:: .._result_crop;;
+
+		_=> nrel_goto:: .._add_crop_to_result_set;;
+	*);;
+
+	_-> .._add_crop_to_result_set
+	(*
+		<-_ genElStr3;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._result_crop;;
+		_-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_from_result_set_to_crop;;
+		_-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._crop;;
+
+		_=> nrel_goto:: .._print_that_crop_was_added_to_result_set;;
+	*);;
+
+	_-> .._print_that_crop_was_added_to_result_set
+	(*
+		<-_ printNl;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: [Crop was added to result crops set];;
+
+		_=> nrel_goto:: .._get_next_crop;;
+	*);;
+
+	_-> .._print_that_all_crops_were_iterated
+	(*
+		<-_ printNl;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: [All crops were iterated];;
+
+		_=> nrel_goto:: .._erase_found_crops_set;;
+	*);;
+
+	_-> .._erase_found_crops_set
+	(*
+		<-_ eraseEl;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_var:: rrel_erase:: .._found_crops;;
+
+		_=> nrel_goto:: .._return_result;;
+	*);;
+
+	_-> .._return_result
+	(*
+		<-_ return;;
+	*);;
+*);;
+*];;
