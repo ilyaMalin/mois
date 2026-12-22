@@ -46,16 +46,16 @@ class QueryAgent(Agent):
                 logging.info(f"Агент {self.agent.jid} не нашёл сообщение")
                 return
 
-            logging.info(f"Агент {self.agent.jid} получил сообщение и готовит ответ")
+            logging.info(f"Агент {self.agent.jid} получил сообщение [thread={msg.thread}] и готовит ответ")
             answer_msg = msg.make_reply()
             answer_msg.thread = msg.thread
 
             try:
-                logging.info(f"Агент {self.agent.jid} обрабатывает запрос...")
+                logging.info(f"Агент {self.agent.jid} обрабатывает запрос [thread={msg.thread}]...")
                 request = json.loads(msg.body)
 
-                soil = str(request["soil"]).strip()
-                climate = str(request["climate"]).strip()
+                soil = str(request["soil"])
+                climate = str(request["climate"])
                 if soil == "" or climate == "":
                     raise ValueError("Пустое выражение")
 
@@ -88,21 +88,21 @@ class QueryAgent(Agent):
                 answer_msg.set_metadata("protocol", "semantic-query")
                 answer_msg.set_metadata("content-type", "application/json")
                 answer_msg.body = json.dumps(result, ensure_ascii=False)
-                logging.info(f"Агент {self.agent.jid} отправляет ответ на запрос с параметрами {msg.body}")
+                logging.info(f"Агент {self.agent.jid} отправляет ответ [thread={msg.thread}] на запрос с параметрами {msg.body}")
 
             except (ValueError, KeyError, json.JSONDecodeError) as error:
                 answer_msg.set_metadata("performative", "refuse")
                 answer_msg.set_metadata("ontology", "rastenievodstvo")
                 answer_msg.set_metadata("protocol", "semantic-query")
                 answer_msg.body = json.dumps({"error": str(error)}, ensure_ascii=False)
-                logging.error(f"Агент {self.agent.jid} (performative = {answer_msg.get_metadata('performative')}): {error}")
+                logging.error(f"Агент {self.agent.jid} [thread={msg.thread}] (performative = {answer_msg.get_metadata('performative')}): {error}")
 
             except Exception:
                 answer_msg.set_metadata("performative", "failure")
                 answer_msg.set_metadata("ontology", "rastenievodstvo")
                 answer_msg.set_metadata("protocol", "semantic-query")
                 answer_msg.body = '{"error":"internal-error"}'
-                logging.exception(f"Агент {self.agent.jid} (performative = {answer_msg.get_metadata('performative')}) ошибка обработки")
+                logging.exception(f"Агент {self.agent.jid} [thread={msg.thread}] (performative = {answer_msg.get_metadata('performative')}) ошибка обработки")
 
             await self.send(answer_msg)
 

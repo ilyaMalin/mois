@@ -26,7 +26,7 @@ async def main():
                 "0. Выход",
                 sep="\n",
             )
-            ch = input("Выбор: ").strip()
+            ch = input("Выбор: ")
 
             if ch == "0":
                 break

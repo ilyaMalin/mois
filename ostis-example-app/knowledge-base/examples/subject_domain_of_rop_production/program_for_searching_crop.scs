@@ -79,7 +79,7 @@ _-> rrel_5:: rrel_out:: .._result_crop;
 
 		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: [Specified argument is climate];;
 
-		_=> nrel_goto:: .._search_all_crops;;
+		_=> nrel_goto:: .._check_range;;
 	*);;
 
 	_-> .._print_that_specified_argument_is_not_climat
@@ -87,6 +87,26 @@ _-> rrel_5:: rrel_out:: .._result_crop;
 		<-_ printNl;;
 
 		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: [Specified argument is not climate];;
+
+		_=> nrel_goto:: .._return_result;;
+	*);;
+
+	_-> .._check_range
+	(*
+		<-_ ifGr;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: .._begin;;
+		_-> rrel_2:: rrel_fixed:: rrel_scp_const:: .._end;;
+
+		_=> nrel_then:: .._print_that_range_is_invalid;;
+		_=> nrel_else:: .._search_all_crops;;
+	*);;
+
+	_-> .._print_that_range_is_invalid
+	(*
+		<-_ printNl;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: [Specified range is invalid (begin > end)];;
 
 		_=> nrel_goto:: .._return_result;;
 	*);;

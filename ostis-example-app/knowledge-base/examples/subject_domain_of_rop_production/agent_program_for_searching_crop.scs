@@ -39,6 +39,18 @@ _-> rrel_2:: rrel_in:: .._incoming_arc;
 		_-> rrel_4:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc2;;
 		_-> rrel_5:: rrel_fixed:: rrel_scp_const:: rrel_1;;
 
+		_=> nrel_then:: .._check_action_arg_1_is_soil;;
+		_=> nrel_else:: .._finish_action_unsuccessfully;;
+	*);;
+
+	_-> .._check_action_arg_1_is_soil
+	(*
+		<-_ searchElStr3;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_soil;;
+		_-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_soil;;
+		_-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._soil;;
+
 		_=> nrel_then:: .._get_action_arg_2;;
 		_=> nrel_else:: .._finish_action_unsuccessfully;;
 	*);;
@@ -52,6 +64,18 @@ _-> rrel_2:: rrel_in:: .._incoming_arc;
 		_-> rrel_3:: rrel_assign:: rrel_scp_var:: rrel_const:: rrel_node:: .._climat;;
 		_-> rrel_4:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc4;;
 		_-> rrel_5:: rrel_fixed:: rrel_scp_const:: rrel_2;;
+
+		_=> nrel_then:: .._check_action_arg_2_is_climate;;
+		_=> nrel_else:: .._finish_action_unsuccessfully;;
+	*);;
+
+	_-> .._check_action_arg_2_is_climate
+	(*
+		<-_ searchElStr3;;
+
+		_-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_climate;;
+		_-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_climate;;
+		_-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._climat;;
 
 		_=> nrel_then:: .._get_action_arg_3;;
 		_=> nrel_else:: .._finish_action_unsuccessfully;;
@@ -96,7 +120,7 @@ _-> rrel_2:: rrel_in:: .._incoming_arc;
 			_-> rrel_2:: rrel_fixed:: rrel_scp_var:: .._climat;;
 			_-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._begin;;
 			_-> rrel_4:: rrel_fixed:: rrel_scp_var:: .._end;;
-			_-> rrel_5:: rrel_fixed:: rrel_scp_var:: .._result_crop;;
+			_-> rrel_5:: rrel_assign:: rrel_scp_var:: .._result_crop;;
 		*);;
 		_-> rrel_3:: rrel_assign:: rrel_scp_var:: .._descriptor;;
 					

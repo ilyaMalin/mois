@@ -5,17 +5,13 @@ from spade.behaviour import OneShotBehaviour
 from spade.message import Message
 from spade.template import Template
 
-logging.basicConfig(
-    level=logging.INFO,
-    filename="data/agents.log",
-    format="%(asctime)s %(levelname)s %(message)s",
-)
+logging.basicConfig(level=logging.INFO, filename="data/agents.log", format="%(asctime)s %(levelname)s %(message)s")
 
 
 class ClientAgent(Agent):
     class RequestBehaviour(OneShotBehaviour):
         async def run(self):
-            logging.info(f"Агент {self.agent.jid} подготавливает сообщение")
+            logging.info(f"Агент {self.agent.jid} [thread={self.agent.thread_id}] подготавливает сообщение")
             request = Message(to=self.agent.query_jid)
             request.thread = self.agent.thread_id
             request.set_metadata("performative", "request")
@@ -24,22 +20,24 @@ class ClientAgent(Agent):
             request.set_metadata("content-type", "application/json")
             request.body = json.dumps(self.agent.param, ensure_ascii=False)
 
-            logging.info(f"Агент {self.agent.jid} отправил запрос с параметрами {self.agent.param}")
+            logging.info(f"Агент {self.agent.jid} [thread={self.agent.thread_id}] отправил запрос с параметрами {self.agent.param}")
             await self.send(request)
 
             answer = await self.receive(timeout=self.agent.timeout)
-            logging.info(f"Агент {self.agent.jid} получил ответ, соответствующий параметрам {request.body}")
+            logging.info(f"Агент {self.agent.jid} [thread={self.agent.thread_id}] получил ответ, соответствующий параметрам {request.body}")
             if answer is None:
                 self.exit_code = "timeout"
-                logging.error(f"Агент {self.agent.jid}: exit_code = {self.exit_code}")
+                self.result_body = None
+                logging.error(f"Агент {self.agent.jid} [thread={self.agent.thread_id}]: exit_code = {self.exit_code}")
             else:
                 self.exit_code = answer.get_metadata("performative")
+                self.result_body = answer.body
                 if self.exit_code in ("refuse", "failure"):
-                    logging.error(f"Агент {self.agent.jid}: (exit_code = {self.exit_code}) {answer.body}")
+                    logging.error(f"Агент {self.agent.jid} [thread={self.agent.thread_id}]: (exit_code = {self.exit_code}) {answer.body}")
                 else:
-                    logging.info(f"Агент {self.agent.jid}: (exit_code = {self.exit_code}) {answer.body}")
+                    logging.info(f"Агент {self.agent.jid} [thread={self.agent.thread_id}]: (exit_code = {self.exit_code}) {answer.body}")
 
-                print(answer.body)
+                print(f"[{self.agent.thread_id}] {answer.body}")
 
         async def on_end(self):
             await self.agent.stop()
@@ -49,7 +47,7 @@ class ClientAgent(Agent):
         self.query_jid = query_jid
         self.thread_id = thread_id
         self.timeout = timeout
-        logging.info(f"Агент {self.jid} принял параметры {param}")
+        logging.info(f"Агент {self.jid} [thread={self.thread_id}] принял параметры {param}")
 
     async def setup(self):
         response = Template()

@@ -19,8 +19,7 @@
 => nrel_main_idtf:
     [Шаблон 1: Культуры и их направления по Чернозёму и Умеренно континентальному климату]
     (* <- lang_ru;; *);;
-
-
+    
 
 @template_2_crops_vegetation_period = {
     rrel_init_template: {
